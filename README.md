@@ -1,7 +1,7 @@
 # Apex documentation site
 
-Static HTML documentation for [Apex](https://apex.dakidarts.com), the technical editorial
-portfolio, CV and staff studio for Django.
+Static HTML documentation for [Apex](https://apex.dakidarts.com), the digital agency
+website and staff studio for Django.
 
 Live: <https://apex.dakidarts.com>
 Demo: <https://demo-apex.dakidarts.com>
