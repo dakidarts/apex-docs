@@ -1,0 +1,220 @@
+[
+  {
+    "url": "index.html",
+    "title": "Apex",
+    "group": "Home",
+    "description": "The Apex documentation home.",
+    "headings": [],
+    "text": ""
+  },
+  {
+    "url": "features.html",
+    "title": "Features",
+    "group": "Product",
+    "description": "Every surface included in Apex: the public editorial site, Content Studio, commerce, email, support, operations and distribution.",
+    "headings": [
+      "Public site",
+      "Content Studio",
+      "Commerce",
+      "Email and audience",
+      "Operations",
+      "Distribution"
+    ],
+    "text": "Apex is deliberately one product, not a collection of demos. The public site and the staff console share the same data model, design tokens and deployment. Public site Home, studio, team, services, work, journal, shop, pricing, FAQ, jobs, booking, contact, legal and 404 pages composed from CMS sections. Project, service, journal and product detail pages with case-study outcome metrics, taxonomy indexes, search, RSS, sitemap and structured SEO. Dark and light themes, six locales, RTL Arabic, reduced-motion support and keyboard-friendly navigation. Dynamic brand name, domain, logo, favicon, profile image, social image, contact facts and social links. Cart, safe order lookup, moderated product reviews, project galleries, service FAQs and journal comments. Content Studio Three-pane editor: structure and library, desktop/tablet/mobile preview, inspector. Draft and published JSON, revisions, restore, duplicate, visibility, import/export and live preview. Scheduled publishing, expiring client preview links and content-health checks for SEO, headings, images and links. Section library with categories, search, field counts and duplicate/reorder/delete. Reusable saved sections, rich-text fields and a shared media picker across every image/document field. Per-language content translations and a translation coverage workbench. Commerce Digital products, prices, covers, downloads, licence terms, download limits and a signed-in wishlist. Session cart with multi-item checkout, coupon codes, optional tax and inclusive/exclusive pricing. Stripe Checkout, PayPal Orders v2 and Flutterwave hosted checkout. Signature-verified, idempotent payment webhooks; order timeline, manual payments, replay and reconciliation. Partial and full refunds with provider references, remaining balances and customer email updates. Once-only receipts, staff resend, invoices, coupons, tokenised download logs and order lookup. Moderated buyer reviews with verified-purchase badges and an average rating. Email and audience Email Studio with visual blocks, preview, test send, export/import, duplicate/delete and transactional overrides. SMTP, Mailgun, SendGrid, Postmark, Resend and Brevo adapters. Newsletter lists, double opt-in, tokenised confirm/unsubscribe, a self-service preference centre and consent timestamps. CSV subscriber import, suppression list, subscriber timeline and segment rules. Campaign audience preview, scheduling, pause/resume/cancel, test send, retry failed and non-opener follow-up. Delivery/open/click telemetry, top-link reporting, fail-closed webhook verification and a delivery log. Operations Contact inbox, support tickets, SLA due dates, attachments, canned replies, a searchable help centre and satisfaction ratings. Bookings: consultation types, weekday slots, confirmation emails, calendar files, staff confirm/cancel/note actions, team members, FAQs, pricing plans, jobs and offices workbenches. Service requests, proposals with deposits, client portal, delivery projects, project invoices paid through checkout, updates and milestone approvals. Banners with placement, path targeting, audience, devices, frequency caps, impressions, clicks and dismissals. First-party analytics, conversion goals, CSV export, live feed, health, audit, team roles and notifications. Global console search across pages, projects, services, posts, products, orders, invoices, tickets and subscribers. Bulk actions for content, subscribers, tickets and service requests with audit logs. Distribution Dakidarts®: LicenseHub activation, validation, update checks, certificates and an always-on write gate that buyers cannot disable. Codester: the same product without the Dakidarts® client or runtime lock; the Codester marketplace licence applies. Dakidarts preview: APEX_EDITION=demo is an internal read-only environment, not a buyer edition. Preflight checks, clean release builder, edition distribution builder and deployment kit."
+  },
+  {
+    "url": "overview.html",
+    "title": "Overview",
+    "group": "Start here",
+    "description": "How Apex is structured, where the data lives and how requests move through the public site and staff console.",
+    "headings": [
+      "Request flow",
+      "Application map",
+      "Data model",
+      "Roles"
+    ],
+    "text": "Apex is a Django 5.2 application with bounded apps, a section-based CMS, a shared dashboard framework and a public design system derived from the original static prototype. Request flow Public routes are top-level. The staff console owns /space/ , authentication lives under /accounts/ , and provider callbacks have stable prefixes. Browser → Nginx / Gunicorn → EditionMiddleware (demo read-only or LicenseHub gate) → SiteRuntimeMiddleware (brand, theme, maintenance, redirects) → app view → CMS renderer or console template → PostgreSQL / SQLite + media storage Application map App Responsibility apps/core Settings, theme, navigation, socials, redirects, health, maintenance, release/preflight commands apps/cms Pages, sections, revisions, media library, reusable sections, sitemap and CMS renderer apps/catalog Projects, services, categories, tags and public archive/detail pages apps/journal Journal posts, categories, tags, feed and detail pages apps/shop Products, orders, coupons, downloads, receipts and product pages apps/payments Stripe, PayPal, Flutterwave, refunds, webhooks and provider settings apps/newsletter Subscribers, lists, segments, templates, campaigns, tracking and provider adapters apps/services Service requests, proposals, delivery projects, invoices and milestones apps/support Contact records, tickets, messages, help centre and canned replies apps/dashboard Staff console, workbenches, settings, forms and operations apps/bookings Consultation types, slots, reservations with ticket/email/notification integration apps/search Unified public search across services, work, journal, shop, pages and people apps/analytics First-party pageviews, visits, named events and live feed apps/licensing Dakidarts® LicenseHub client and console (removed from Codester/demo archives) Data model User-facing records use UUID4 primary keys and public slugs. Every public page is a Page composed from ordered section JSON. Published and draft sections are separate; publishing creates a PageRevision . Reusable sections are snapshots, not live references. Media is a first-class library with folders, metadata, storage and CDN delivery. Audit, delivery, payment, license and analytics events are append-only operational records. Roles Role Access Owner Everything, including team, billing, license and settings Staff Console, content, commerce and settings except team ownership Editor Content, media, studio, banners and journal Support Inbox, tickets and contact replies Customer Account portal, orders, downloads, wishlist, invoices, tickets and newsletter"
+  },
+  {
+    "url": "installation.html",
+    "title": "Installation",
+    "group": "Start here",
+    "description": "Install Apex locally, seed the demo and sign in to the public site and staff console.",
+    "headings": [
+      "Before you begin",
+      "Requirements",
+      "Step 1 — Create the virtual environment",
+      "Step 2 — Install dependencies",
+      "Step 3 — Create your environment file",
+      "Step 4 — Create the database",
+      "Step 5 — Load starter content",
+      "Step 6 — Start the server",
+      "What success looks like",
+      "Demo accounts",
+      "Seed options",
+      "Common first-run problems",
+      "Next steps"
+    ],
+    "text": "This guide takes you from a downloaded archive to a working local site. You do not need prior Django experience; each step explains what the command does and what you should see. Before you begin Open a terminal in the folder where you unzipped Apex. The commands below assume that folder is the project root. A virtual environment keeps Apex dependencies separate from the rest of your computer. Create one inside the project. The .env file stores local settings and secrets. Start from .env.example and edit only the values you need. SQLite is fine for evaluation and a small single-server site. Use PostgreSQL for production concurrency and backups. The starter seed is optional demo content. You can build your own pages without it. Requirements Python 3.11–3.14, pip and a virtual environment. PostgreSQL 15+ for production, or SQLite for a single-server install. Node.js only when regenerating the static prototype or cover SVGs. The Django app has no runtime build step. Optional S3/CloudFront, SMTP/API email and payment provider credentials. Step 1 — Create the virtual environment python3 -m venv .venv . .venv/bin/activate Your prompt should show (.venv) . On Windows use .venv\\Scripts\\activate . If activation fails, check that you are in the project root and that Python 3.11+ is installed. Step 2 — Install dependencies pip install -r requirements.txt This installs Django, the database driver, image handling and the payment/email clients. It does not need Node.js. Step 3 — Create your environment file cp .env.example .env Open .env in an editor. At minimum set a long random DJANGO_SECRET_KEY and a SITE_URL . Leave the database section empty to use SQLite. Step 4 — Create the database python manage.py migrate This creates the tables. Re-run it after every Apex update. You should see a list of migrations ending with OK . Step 5 — Load starter content python manage.py seed_apex The seed is idempotent and safe to re-run while evaluating. It creates the starter site, owner account and sample settings. Use --demo only when you want sample orders, tickets and requests; never depend on demo data in production. Step 6 — Start the server python manage.py runserver Public site: http://127.0.0.1:8000/ Staff console: http://127.0.0.1:8000/space/ Sign in: http://127.0.0.1:8000/accounts/sign-in/ What success looks like The public home page loads with the editorial layout and no browser console errors. /health/ returns JSON with \"status\": \"ok\" . You can sign in as the owner and open the studio console. Editing a page in Content Studio updates the public site after publishing. Demo accounts Email Role owner@apex.studio Owner editor@apex.studio Editor support@apex.studio Support The seeded password comes from DEMO_ACCOUNT_PASSWORD (default apex-demo ). Replace or deactivate demo accounts before production. Seed options python manage.py seed_apex # idempotent content/settings seed python manage.py seed_apex --demo # sample transactions python manage.py seed_apex --reset # destructive: reset public content Common first-run problems Port 8000 is already in use: run python manage.py runserver 8010 and open that port instead. No module named django: activate the virtual environment, then reinstall requirements.txt . Settings table missing: run migrate before seed_apex . Studio redirects to the licence page: the Dakidarts® edition always enforces its licence. Enter a valid key, or use APEX_EDITION=demo for a read-only preview. Styles or images missing: confirm you are running the development server from the project root and that static/ is present. Next steps Open Settings → Identity and replace the brand, owner, domain and contact data. Set the palette and fonts in Settings → Theme. Configure email and payment providers and run their test actions. Publish pages in Content Studio and verify the public routes. Read Deployment before pointing a real domain at the site."
+  },
+  {
+    "url": "configuration.html",
+    "title": "Configuration",
+    "group": "Start here",
+    "description": "Configure branding, theme, contact, SEO, storage, email, payments, authentication and production security.",
+    "headings": [
+      "Settings tabs",
+      "Dynamic branding",
+      "Production environment",
+      "Secrets"
+    ],
+    "text": "The Settings workbench is the buyer-facing control plane. A buyer should never need to edit Python, templates or CSS to rebrand the site. Settings tabs Tab Controls Identity Brand, short name, descriptor, owner, tagline, availability, logos, favicon, profile and OG image Theme Accent, background, surface, ink, line, muted, fonts, base size, radius, default theme and custom CSS Contact Email, support email, phone, WhatsApp, city, country, address, timezone, currency, response time SEO Title pattern, description, social image, Twitter handle and verification keys Analytics GA4, Meta Pixel, Plausible, custom head/body markup Features Shop, services, journal, newsletter, contact, comments, cookie banner and availability Commerce Currency, tax rate, tax-inclusive pricing, reviews and order lookup Storage Local vs S3, bucket, region, CDN, CloudFront signing and test actions Email Provider, sender, SMTP/API credentials, default provider and test send Payments Stripe, PayPal, Flutterwave credentials, mode, webhook URL and test Authentication Google, GitHub, LinkedIn and Apple sign-in Advanced Maintenance mode, data portability and release health Dynamic branding Use {brand} , {owner} , {city} , {email} , {domain} and {availability} tokens in long copy. Templates use site.brand_name , site.logo_src , site.favicon_src and the other site properties. A library URL overrides an uploaded brand file for that slot; the upload remains as the fallback. The favicon MIME type follows the actual file extension. Production environment APEX_ENV=production DJANGO_DEBUG=0 DJANGO_SECRET_KEY=&lt;long random value&gt; DJANGO_ALLOWED_HOSTS=example.com,www.example.com SITE_URL=https://example.com CSRF_TRUSTED_ORIGINS=https://example.com APEX_EDITION=dakidarts EMAIL_WEBHOOK_ALLOW_UNSIGNED=0 # Database POSTGRES_DB=apex POSTGRES_USER=apex POSTGRES_PASSWORD=&lt;secret&gt; POSTGRES_HOST=127.0.0.1 APEX_ENV=production defaults DEBUG=0 , SSL redirect, secure cookies and HSTS on. Override only deliberately. Secrets Provider secrets are encrypted with the installation key and never rendered back in full. Leave secret fields blank to keep the current value. Keep the LicenseHub signing key only in the LicenseHub deployment, never in buyer archives. Run python manage.py apex_preflight --strict before release."
+  },
+  {
+    "url": "content-studio.html",
+    "title": "Content Studio",
+    "group": "Product",
+    "description": "Create pages, sections, drafts, revisions, reusable sections, media and translations in the Apex studio.",
+    "headings": [
+      "The editor",
+      "Sections",
+      "Drafts and publishing",
+      "Media",
+      "Translations",
+      "Content lists"
+    ],
+    "text": "Every public page, detail template, taxonomy page, legal page, 404 and CV is a Page composed from ordered sections and edited in the studio. The editor Left rail: page structure, section search, add-section library, device preview, zoom and theme toggle. Center: live preview of the current draft. Right: inspector for the selected section, grouped by field group. Topbar: save, publish, history, revisions, visibility, language, SEO/settings rail and preview link. Sections Section definitions live in apps/cms/sections.py ; every field has a type, default and optional group. The renderer lives in apps/cms/renderer.py and uses the same defaults as the editor. A new section needs a template, registry definition, renderer context, demo composition and translation coverage. Sections are reusable snapshots; editing a saved section never silently rewrites published pages. Drafts and publishing Draft JSON and published JSON are separate. Publishing copies the current draft to published sections and creates a PageRevision . You can restore a revision, discard a draft, duplicate a page, change visibility and import/export page JSON. Detail templates use the first published object for preview; staff previews are noindex. Media Upload images, PDFs, video, audio, ZIP, FIG, Sketch, TXT and Markdown files. Search, type filters, folders, sorting, pagination, bulk delete, thumbnails and metadata editing. One shared picker supports inline multi-file upload, progress, search, folders, preview and clear-selection. Brand fields store either an upload or a library URL; the URL wins when present. Translations Content copy is translated per section and per language in the editor. Arabic is RTL; English, French, Spanish, German and Portuguese are LTR. UI chrome has complete manual catalogs for public pages, the console and studio JavaScript, including flash messages and plural forms. Never call a machine translation service. Content lists Projects, services, journal entries and products share bulk publish, draft, hide, feature, unfeature and delete. Subscribers, tickets and service requests share status/priority bulk workbench actions. Row checkboxes use an external form reference; row delete forms are never nested."
+  },
+  {
+    "url": "email-studio.html",
+    "title": "Email Studio",
+    "group": "Product",
+    "description": "Build and test email templates, configure providers and use transactional overrides in Apex.",
+    "headings": [
+      "Template blocks",
+      "Template lifecycle",
+      "Transactional override",
+      "Providers",
+      "Transactional mail entry point",
+      "Webhooks"
+    ],
+    "text": "Email Studio is a visual block editor rendered by the same inline-styled HTML builder used for delivery. Template blocks Heading, paragraph, button, image, quote, divider, spacer, signature and custom HTML. Each block has typed settings, a visibility toggle, duplicate, move up/down and delete. The preview iframe refreshes from the same server renderer. Template lifecycle Create, edit, duplicate and delete with audit logging. Export a apex-email-template-v1 JSON file; import it as a fresh draft. Send a test to the signed-in staff address. Publish a template and use it in a campaign. Use a keyed transactional template as an opt-in override for built-in file templates. Transactional override Set Use as transactional override on a published, keyed transactional template. The next send_email() call with that key renders the database blocks instead of the file template. Keep the file fallback for receipts and other messages with legal or order-specific detail. The override accepts standard email blocks; relative links and images are resolved to the canonical URL. Never change a stable key after clients rely on it. Providers Provider Transport SMTP Django SMTP backend with host, port, user, password and STARTTLS Mailgun HTTP API with sending domain SendGrid HTTP API with API key Postmark HTTP API with server token and message stream Resend HTTP API with API key Brevo HTTP API with API key Secrets are encrypted and write-only. Every test send is a real provider request and updates the provider reputation panel. Transactional mail entry point apps/core/mail.py is the only send entry point. It renders HTML and text, asks Email Studio for the provider, logs an EmailDelivery , and falls back to Django’s backend when a provider is unavailable. Webhooks Provider callbacks live at /webhooks/email/&lt;provider&gt;/ . They fail closed when no signing secret/token is configured; set EMAIL_WEBHOOK_ALLOW_UNSIGNED=1 only for local setup."
+  },
+  {
+    "url": "newsletter.html",
+    "title": "Newsletter & campaigns",
+    "group": "Product",
+    "description": "Manage lists, segments, double opt-in subscribers, campaigns, scheduling, tracking and delivery logs.",
+    "headings": [
+      "Subscribers",
+      "Lists and segments",
+      "Campaigns",
+      "Tracking",
+      "Delivery log"
+    ],
+    "text": "The newsletter surface covers acquisition, consent, audience building, campaign delivery and per-recipient tracking. Subscribers Double opt-in with tokenised confirm and unsubscribe links. Pending, subscribed, unsubscribed, bounced and complained states. Consent IP and timestamps, source, tags and list membership. Bulk status changes and deletion from the subscriber workbench. Lists and segments Lists define double opt-in, default sender, visibility and default status. Segments filter by status, source and tags; campaign audience is always restricted to subscribed addresses. Audience counts are shown on the campaign form before sending. Campaigns Create from a template, copy blocks at save time, choose list/segment/provider and optional schedule. Preview, test send, send now, pause/resume/cancel and duplicate. Only draft, scheduled or paused campaigns can be sent; sent campaigns cannot be re-sent by a crafted POST. Retry failed deliveries only; accepted/error counters are recalculated. Scheduled sends run through python manage.py send_scheduled_campaigns from a systemd timer. Tracking Route Purpose /t/o/&lt;delivery-token&gt;/ Open pixel, no cache /t/c/&lt;delivery-token&gt;/?url=… Click tracking; only http/https redirects /newsletter/confirm/&lt;token&gt;/ Double opt-in confirmation /newsletter/unsubscribe/&lt;token&gt;/ One-click unsubscribe /webhooks/email/&lt;provider&gt;/ Delivery, open, click, bounce and complaint events Opens and clicks are counted once per delivery. Bounce and unsubscribe counters are idempotent across replayed webhooks. Delivery log The log searches recipient, subject and template key, filters by status and campaign, and stores provider message IDs, errors, opens, clicks and recent events."
+  },
+  {
+    "url": "commerce.html",
+    "title": "Commerce & payments",
+    "group": "Product",
+    "description": "Configure products, checkout, Stripe, PayPal, Flutterwave, webhooks, refunds, receipts and downloads.",
+    "headings": [
+      "Checkout flow",
+      "Providers",
+      "Refunds",
+      "Receipts and downloads",
+      "Coupons",
+      "Operational checks"
+    ],
+    "text": "Commerce is server-side from first click to download. Card data never touches the Apex server. Checkout flow Product page → Buy now → Checkout form (buyer, quantity, coupon, licence consent) → Order and OrderItem created with UUID, number and download token → Hosted provider checkout → Browser return and/or signed webhook verification → Order.mark_paid() → receipt → downloads Providers Provider Contract Stripe Checkout Session, secret key, webhook signing secret, refunds PayPal Orders v2, capture on return, webhook verification through PayPal API Flutterwave Hosted Checkout v3; v4 OAuth, charge verification and webhook signatures are wired All webhooks are signature verified, idempotent and stored in WebhookEvent . Never trust the browser redirect alone. Refunds Partial refunds update the payment to partially_refunded and keep downloads active. A full refund marks the payment and order refunded. Provider identifiers are required before local state moves; missing identifiers fail closed. Refund webhooks update the same rows idempotently and never double-count. Receipts and downloads Receipts are sent once from the return, webhook or staff resend path. receipt_sent_at prevents duplicate receipts. Downloads require a paid/fulfilled order, respect the per-item limit and write a download log. A product can use an uploaded file or a media-library document URL. Coupons Percentage or fixed amount, active window, max uses and minimum order total. Codes are case-insensitive and validated server-side; usage increments only after a paid order. Operational checks Test credentials from Settings → Payments. Register the exact webhook URL shown on each provider card. Check the order workbench after a sandbox payment: payment, webhook, receipt and download log should all be present."
+  },
+  {
+    "url": "operations.html",
+    "title": "Operations",
+    "group": "Operate",
+    "description": "Run support, service requests, proposals, delivery projects, banners, analytics, notifications, audit and health.",
+    "headings": [
+      "Support",
+      "Service pipeline",
+      "Audience and messaging",
+      "Insight and governance",
+      "Bulk actions and filters"
+    ],
+    "text": "The staff console is a workbench, not an admin skin. Every list has filters, counts, empty states and next actions. Support Contact form messages become tickets with a stable number. Replies, internal notes, canned responses, status, priority, assignee, due time and satisfaction. Ticket status/priority bulk actions update resolution timestamps. Service pipeline Service request → ticket/CRM thread → proposal → accepted → delivery project → deposit invoice → milestones. Requests have stage, priority, owner, next step, estimated value and activity history. Bulk stage and priority changes record ServiceActivity rows. Audience and messaging Newsletter dashboard, lists, segments, subscribers and campaigns. Banners with placement, audience, devices, schedule, style and live/dismissible behavior. Notification centre with per-user preferences and email/in-app channels. Insight and governance First-party analytics: pageviews, visits, sources, named events and live feed. Platform health: database, storage, email, payments, license, system pages, section registry and disk. Audit log with actor, action, target, level, IP and CSV export. Team roles, invitations, 2FA, security events and owner-only controls. Bulk actions and filters Content lists: publish, draft, hide, feature, unfeature and delete. Subscribers: status changes and delete. Tickets and service requests: status, priority and stage changes. Every bulk mutation writes an audit entry; service-request changes also write activity rows."
+  },
+  {
+    "url": "deployment.html",
+    "title": "Deployment",
+    "group": "Operate",
+    "description": "Deploy Apex on the demo VPS and a production host with Gunicorn, Nginx, TLS, preflight and release checks.",
+    "headings": [
+      "Production stack",
+      "Demo VPS",
+      "Production checklist",
+      "Release commands",
+      "Documentation site",
+      "Security"
+    ],
+    "text": "The canonical public demo runs from /home/dakid/djapps/apex with Gunicorn on loopback port 8051 behind Nginx at https://demo-apex.dakidarts.com . Production stack Python 3.11–3.14, PostgreSQL 15+ (SQLite is supported for a small single-server install). Gunicorn behind Nginx or Caddy; WhiteNoise or Nginx serves static files. Local media or S3 + CloudFront; SMTP or an API email provider. Systemd timers for scheduled campaigns, license validation and preflight. Demo VPS APP_DIR=/home/dakid/djapps/apex PORT=8051 DOMAIN=demo-apex.dakidarts.com cd &quot;$APP_DIR&quot; cp deploy/demo/env.demo.example .env # set DJANGO_SECRET_KEY and DEMO_ACCOUNT_PASSWORD .venv/bin/python manage.py migrate --noinput .venv/bin/python manage.py seed_apex --demo .venv/bin/python manage.py collectstatic --noinput sudo cp deploy/demo/apex-demo.service /etc/systemd/system/ sudo systemctl daemon-reload sudo systemctl enable --now apex-demo # Nginx HTTP bootstrap, then Certbot for TLS sudo cp deploy/demo/nginx-demo.conf /etc/nginx/sites-available/apex-demo sudo sed -i &quot;s|__APP_DIR__|$APP_DIR|g; s|__PORT__|$PORT|g; s|__DOMAIN__|$DOMAIN|g&quot; /etc/nginx/sites-available/apex-demo sudo ln -sfn /etc/nginx/sites-available/apex-demo /etc/nginx/sites-enabled/apex-demo sudo nginx -t &amp;&amp; sudo systemctl reload nginx sudo certbot --nginx -d &quot;$DOMAIN&quot; Production checklist Set APEX_ENV=production , DJANGO_DEBUG=0 , a long secret, allowed hosts and HTTPS SITE_URL . Set APEX_EDITION=dakidarts . The Dakidarts® edition always enforces its licence; no environment switch can disable it. Configure S3/CloudFront and run the storage connection/upload tests. Configure email and payments and run their test actions. Run python manage.py apex_preflight --strict . Run python manage.py collectstatic --noinput and restart Gunicorn. Back up the database, media, `.env`, encryption key and locale `.mo` files. Release commands python manage.py check python manage.py makemigrations --check --dry-run python manage.py test python manage.py collectstatic --noinput python manage.py apex_preflight --strict python manage.py build_release --preflight # clean source zip python scripts/build_distribution.py --edition all --version 1.0.0 Documentation site The manual is its own static site in documentations/ and its own Git repository. Publish it on Cloudflare Pages or any static host at https://apex.dakidarts.com . Security Keep DEBUG=0 ; rotate secrets only during planned maintenance. Provider webhooks fail closed without signing secrets. Never expose raw license keys, API keys or SMTP passwords in logs or screenshots. Restrict /space/ by network or SSO at the proxy if the studio is internal. Review python manage.py check --deploy and the preflight report."
+  },
+  {
+    "url": "licensing.html",
+    "title": "Licensing",
+    "group": "Operate",
+    "description": "How Dakidarts® LicenseHub activation, validation, enforcement and offline grace work in Apex.",
+    "headings": [
+      "Editions",
+      "LicenseHub contract",
+      "Apex product",
+      "Console flow",
+      "Activation walkthrough",
+      "When the licence is missing",
+      "Troubleshooting",
+      "Enforcement",
+      "Offline grace"
+    ],
+    "text": "The dakidarts edition is the licensed source distribution. LicenseHub binds a key to an installation and signs a certificate that Apex verifies locally. Editions Edition Behavior dakidarts Dakidarts® LicenseHub is always enforced ; buyers cannot disable it with an environment variable codester No Dakidarts® client or runtime lock. The Codester marketplace licence still applies demo Internal read-only preview environment; not a buyer edition LicenseHub contract POST {hub}/api/licensing/v1/activate/ POST {hub}/api/licensing/v1/verify/ POST {hub}/api/licensing/v1/deactivate/ POST {hub}/api/licensing/v1/heartbeat/ POST {hub}/api/licensing/v1/updates/check/ Requests include the license key, installation ID, domain, environment, fingerprint, product and version. Responses include validity, license and activation summaries, an Ed25519 certificate, public key and policy. Apex product Field Value LicenseHub slug apex Product code APX Edition Regular Production activations 1 Non-production activations 3 Official updates 12 months Support 6 months Console flow Staff → License shows the current key, status, domain, activations, support window and validation history. Activate sends the key and this installation fingerprint to LicenseHub. Revalidate sends a fresh verify request and updates the local certificate. Check for updates calls LicenseHub and shows the latest release, notes and signed download links. Deactivate releases the installation on LicenseHub. Run python manage.py validate_license from a systemd timer; use check_license_updates for update alerts. Activation walkthrough Sign in to the staff console and open License in the sidebar. Paste the licence key from your Dakidarts® purchase email. Do not add spaces or quotes. Confirm the installation domain shown by the form matches the site you are licensing. Press Activate . Apex sends the key, fingerprint and version to LicenseHub. A successful response stores the signed certificate and unlocks the studio. Open the public site in a second tab and confirm it still loads; public reads were never blocked. Use Revalidate after a domain change, server migration or long offline period. When the licence is missing Surface Behaviour Public pages Readable. Paid content and public writes that need a licence return 402 . /space/* Redirects to /space/license/ until activation succeeds. Health and webhooks Remain reachable so monitoring and provider callbacks are not lost. Offline grace An active licence remains usable for the configured grace window while LicenseHub is unreachable. Troubleshooting “This key is already activated elsewhere”: deactivate the old installation in LicenseHub or use the activation limit for a staging site. “LicenseHub is unreachable”: check outbound HTTPS from the server and DAKIDARTS_LICENSEHUB_URL . Studio still redirects after activation: confirm the request succeeded, then run python manage.py validate_license . Domain changed: activate again for the new domain; old activations can be released in LicenseHub. Never edit the stored certificate or database rows to bypass the gate. The signed certificate is tied to the installation. Enforcement The Dakidarts® edition enforces its licence in code. There is no buyer-facing LICENSE_ENFORCEMENT switch to turn off. With no valid license, /space/* redirects to the license console. Unsafe public writes return 402 until the installation is licensed; reads remain available. Auth, license, health, webhooks, tracking and unsubscribe paths remain allowed. A verified certificate and offline grace window keep a working installation usable during a LicenseHub outage. The Codester archive contains no Dakidarts® licensing app or runtime lock; the marketplace licence remains the governing licence there. Offline grace LicenseHubSettings.allow_offline_grace_days controls how long an active/trial license remains usable without a fresh validation. The default is seven days. Public pages remain readable throughout."
+  },
+  {
+    "url": "distribution.html",
+    "title": "Distribution",
+    "group": "Operate",
+    "description": "Build the Dakidarts® and Codester buyer archives from one source tree, plus the internal preview.",
+    "headings": [
+      "Which archive does a buyer receive?",
+      "Source release",
+      "Buyer archives",
+      "Documentation repository",
+      "Publisher checklist"
+    ],
+    "text": "Apex has one source checkout and two buyer contracts. Dakidarts® buyers receive a licence-enforced source build; Codester buyers receive the same product without a Dakidarts® runtime lock, under the Codester marketplace licence. Which archive does a buyer receive? Buyer Archive Licence Bought on Dakidarts® apex-dakidarts-1.0.0.zip Dakidarts® LicenseHub key; runtime enforcement is always on Bought on Codester apex-codester-1.0.0.zip Codester marketplace licence; no Dakidarts® key or runtime gate The internal preview used by Dakidarts® for demos and staging is not a buyer archive. It runs with APEX_EDITION=demo and read-only middleware; buyers never receive it. Source release python manage.py build_release --preflight # dist/apex-1.0.0-dakidarts.zip The source release packages tracked files only, excludes secrets/databases/media/staticfiles, and adds a release manifest. Buyer archives python scripts/build_distribution.py --edition all --version 1.0.0 # dist/apex-dakidarts-1.0.0.zip buyer source edition # dist/apex-codester-1.0.0.zip buyer marketplace edition # dist/apex-demo-1.0.0.zip internal preview only Dakidarts® keeps the licensing app and always enforces LicenseHub in code. Codester removes the Dakidarts® licensing app, activation template and validation command; the Codester marketplace licence applies instead. APEX_EDITION=demo is an internal read-only preview environment, not a buyer archive. Each archive is scanned for personal paths, secrets and forbidden licensing references, then checked with manage.py check . The generated documentation site is included when available. Documentation repository documentations/ is its own Git repository. It is ignored by the application repository. Publish it at https://apex.dakidarts.com from a static host (Cloudflare Pages or equivalent). Publisher checklist Run the full QA checklist and preflight. Build the target buyer edition and confirm the licence behaviour: Dakidarts® must lock without a key; Codester must not call Dakidarts®. Remove `.env`, databases, media and demo accounts. Build the zip and verify install, migrate, seed and one transaction. Publish the documentation site and the internal preview separately from buyer archives."
+  },
+  {
+    "url": "testing.html",
+    "title": "Testing & QA",
+    "group": "Operate",
+    "description": "The Apex quality gates, automated tests, accessibility checks and release QA checklist.",
+    "headings": [
+      "Automated gates",
+      "Test coverage",
+      "Browser QA",
+      "Before release"
+    ],
+    "text": "Every slice is checked on the codebase, the public site, the console and the distribution editions. Automated gates python manage.py check python manage.py makemigrations --check --dry-run python manage.py test node tools/manifests.mjs node tools/build.mjs python manage.py collectstatic --noinput python manage.py apex_preflight --strict Test coverage Public shell, sitemap, robots, health, manifest, language switching, RTL and 404. CMS saves, drafts, publishing, revisions, media JSON and reusable metadata. Content and workbench bulk actions, audit and service activity. Payments: signatures, stale signatures, idempotent webhooks, partial refunds, invalid amounts and receipts. Newsletter: double opt-in, campaign send/tracking, templates, export/import, test sends, webhook security and delivered counters. Licensing: edition gate, studio redirect, public write blocking and demo read-only. Release builder excludes secrets, databases, media and collected static files. Browser QA Public home, work, services, journal, shop, detail, taxonomy, legal, search and 404. Console overview, settings, studio, media, projects, services, journal, products, orders, support, newsletter and campaigns. Both themes at 390, 768, 1024 and 1440 px. Arabic RTL smoke checks. Modal, popover, bulk selection, media picker, email preview and campaign actions. No page errors, broken internal links, missing static resources or horizontal overflow. Before release Verify the custom 404 with DEBUG off. Confirm payment webhooks and email callbacks fail closed without secrets. Confirm the demo rejects every unsafe method. Confirm the Codester archive has no licensing app or activation UI. Back up the database and media; test restore on a fresh install. Publish the documentation and announce the release."
+  },
+  {
+    "url": "reference.html",
+    "title": "Reference",
+    "group": "Reference",
+    "description": "Environment variables, management commands, webhook routes, health endpoints and API contracts.",
+    "headings": [
+      "Environment",
+      "Commands",
+      "Webhooks",
+      "Health",
+      "Email tracking"
+    ],
+    "text": "The operational reference for a Apex installation. Environment Variable Purpose APEX_ENV development or production; production enables secure defaults APEX_EDITION dakidarts (licence enforced) or codester (marketplace licence); demo is an internal preview mode APEX_VERSION version reported by health and license requests DJANGO_SECRET_KEY Django secret and default encryption fallback DJANGO_ALLOWED_HOSTS comma-separated host names SITE_URL canonical HTTPS origin CSRF_TRUSTED_ORIGINS trusted HTTPS origins POSTGRES_* production database configuration EMAIL_WEBHOOK_ALLOW_UNSIGNED local-only unsigned webhook setup APEX_FIELD_ENCRYPTION_KEY encrypt provider secrets and CloudFront keys Commands Command Purpose seed_apex Idempotent demo content and settings seed send_scheduled_campaigns Send due scheduled campaigns validate_license Revalidate the active Dakidarts® license apex_preflight Production readiness report; --strict fails warnings build_release Clean tracked-files source zip with manifest build_distribution Edition-specific archives via scripts/build_distribution.py Webhooks Route Provider /webhooks/payments/stripe/ Stripe /webhooks/payments/paypal/ PayPal /webhooks/payments/flutterwave/ Flutterwave /webhooks/email/mailgun/ Mailgun /webhooks/email/sendgrid/ SendGrid /webhooks/email/postmark/ Postmark /webhooks/email/resend/ Resend /webhooks/email/brevo/ Brevo Health GET /health/ JSON: database, storage, edition, version GET /space/health/ Human platform diagnostics GET /sitemap.xml Public CMS and object URLs GET /manifest.webmanifest PWA manifest GET /robots.txt Crawl rules Email tracking Route Purpose /t/o/&lt;token&gt;/ Open pixel /t/c/&lt;token&gt;/?url=… Click redirect /newsletter/confirm/&lt;token&gt;/ Confirm subscription /newsletter/unsubscribe/&lt;token&gt;/ Unsubscribe"
+  }
+]

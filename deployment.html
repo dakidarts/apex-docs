@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment — Apex documentation</title>
+<meta name="description" content="Deploy Apex on the demo VPS and a production host with Gunicorn, Nginx, TLS, preflight and release checks.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://apex.dakidarts.com/deployment.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex">
+<meta property="og:title" content="Deployment">
+<meta property="og:description" content="Deploy Apex on the demo VPS and a production host with Gunicorn, Nginx, TLS, preflight and release checks.">
+<meta property="og:url" content="https://apex.dakidarts.com/deployment.html">
+<meta property="og:image" content="https://apex.dakidarts.com/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#99ea48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('apex-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css?v=1.0.0">
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <a class="brand" href="index.html" aria-label="Apex documentation home">
+      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="Apex" width="205" height="64">
+      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <span class="brand-docs">Documentation</span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="features.html">Features</a>
+      <a href="overview.html">Manual</a>
+      <a href="deployment.html" class="is-active">Deploy</a>
+      <a class="topnav-demo" href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search documentation" title="Search documentation (⌘K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg></button>
+      <a class="btn btn-primary btn-sm buy-link" href="https://dakidarts.com/shop/apex/" target="_blank" rel="noopener">Buy Apex</a>
+    </div>
+  </div>
+</header>
+<div class="docs-shell">
+<aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
+  <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+  <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html" class="is-active">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <div class="side-card">
+    <span class="side-card-kicker">Live product</span>
+    <strong>Walk the full studio.</strong>
+    <p>Open the read-only demo with the seeded portfolio, commerce, support and email surfaces.</p>
+    <a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+  <div class="side-meta"><span>v1.0.0</span><span>dakidarts edition</span></div>
+</aside>
+<main class="docs-main" id="main">
+<div class="docs-grid docs-grid--wide">
+<article class="docs-article" id="content">
+<div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Operate</span></div>
+<h1>Deployment</h1>
+
+<p class="lede">The canonical public demo runs from <code>/home/dakid/djapps/apex</code> with Gunicorn on loopback port <code>8051</code> behind Nginx at <a href="https://demo-apex.dakidarts.com">https://demo-apex.dakidarts.com</a>.</p>
+<h2>Production stack</h2><ul><li>Python 3.11–3.14, PostgreSQL 15+ (SQLite is supported for a small single-server install).</li><li>Gunicorn behind Nginx or Caddy; WhiteNoise or Nginx serves static files.</li><li>Local media or S3 + CloudFront; SMTP or an API email provider.</li><li>Systemd timers for scheduled campaigns, license validation and preflight.</li></ul><h2>Demo VPS</h2><pre><code>APP_DIR=/home/dakid/djapps/apex
+PORT=8051
+DOMAIN=demo-apex.dakidarts.com
+
+cd &quot;$APP_DIR&quot;
+cp deploy/demo/env.demo.example .env
+# set DJANGO_SECRET_KEY and DEMO_ACCOUNT_PASSWORD
+.venv/bin/python manage.py migrate --noinput
+.venv/bin/python manage.py seed_apex --demo
+.venv/bin/python manage.py collectstatic --noinput
+
+sudo cp deploy/demo/apex-demo.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now apex-demo
+
+# Nginx HTTP bootstrap, then Certbot for TLS
+sudo cp deploy/demo/nginx-demo.conf /etc/nginx/sites-available/apex-demo
+sudo sed -i &quot;s|__APP_DIR__|$APP_DIR|g; s|__PORT__|$PORT|g; s|__DOMAIN__|$DOMAIN|g&quot; /etc/nginx/sites-available/apex-demo
+sudo ln -sfn /etc/nginx/sites-available/apex-demo /etc/nginx/sites-enabled/apex-demo
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+sudo certbot --nginx -d &quot;$DOMAIN&quot;</code></pre><h2>Production checklist</h2><ul><li>Set <code>APEX_ENV=production</code>, <code>DJANGO_DEBUG=0</code>, a long secret, allowed hosts and HTTPS <code>SITE_URL</code>.</li><li>Set <code>APEX_EDITION=dakidarts</code>. The Dakidarts® edition always enforces its licence; no environment switch can disable it.</li><li>Configure S3/CloudFront and run the storage connection/upload tests.</li><li>Configure email and payments and run their test actions.</li><li>Run <code>python manage.py apex_preflight --strict</code>.</li><li>Run <code>python manage.py collectstatic --noinput</code> and restart Gunicorn.</li><li>Back up the database, media, `.env`, encryption key and locale `.mo` files.</li></ul><h2>Release commands</h2><pre><code>python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test
+python manage.py collectstatic --noinput
+python manage.py apex_preflight --strict
+python manage.py build_release --preflight      # clean source zip
+python scripts/build_distribution.py --edition all --version 1.0.0</code></pre><h2>Documentation site</h2>
+<p>The manual is its own static site in <code>documentations/</code> and its own Git repository. Publish it on Cloudflare Pages or any static host at <code>https://apex.dakidarts.com</code>.</p><h2>Security</h2><ul><li>Keep <code>DEBUG=0</code>; rotate secrets only during planned maintenance.</li><li>Provider webhooks fail closed without signing secrets.</li><li>Never expose raw license keys, API keys or SMTP passwords in logs or screenshots.</li><li>Restrict <code>/space/</code> by network or SSO at the proxy if the studio is internal.</li><li>Review <code>python manage.py check --deploy</code> and the preflight report.</li></ul>
+<div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
+</article>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="Apex" width="205" height="64"></a>
+      <p>A technical editorial portfolio, CV and complete staff studio for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/apex/" target="_blank" rel="noopener">Buy Apex</a><a href="https://apex.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Apex. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">demo-apex.dakidarts.com</a></span></div>
+</footer>
+</main>
+</div>
+<div class="search-modal" id="docsSearch" hidden>
+  <div class="search-scrim" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
+    <div class="search-head"><span id="docsSearchTitle">Search documentation</span><button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+    <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="docsSearchInput" type="search" placeholder="Search setup, studio, payments, deployment…" autocomplete="off"><kbd>Esc</kbd></label>
+    <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden><button type="button" data-lightbox-close aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button><img alt=""></div>
+<script src="assets/docs.js?v=1.0.0" defer></script>
+</body></html>
