@@ -105,7 +105,7 @@ Then commit inside this directory and push.
 
 - `index.html` — landing page with screenshot gallery
 - `features.html`, `overview.html`, `installation.html`, `configuration.html`
-- `content-studio.html`, `email-studio.html`, `newsletter.html`, `commerce.html`
+- `content-studio.html`, `email-studio.html`, `media-library.html`, `newsletter.html`, `commerce.html`
 - `operations.html`, `deployment.html`, `licensing.html`, `distribution.html`, `testing.html`, `reference.html`
 - `assets/` — CSS, JS, logos, live preview and generated screenshots
 - `search-index.json` — client-side search

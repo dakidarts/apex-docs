@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media &amp; CDN — Apex documentation</title>
+<meta name="description" content="Manage the Apex media library, asset telemetry drawer, S3 storage and CloudFront-only delivery.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://apex.dakidarts.com/media-library.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apex">
+<meta property="og:title" content="Media &amp; CDN">
+<meta property="og:description" content="Manage the Apex media library, asset telemetry drawer, S3 storage and CloudFront-only delivery.">
+<meta property="og:url" content="https://apex.dakidarts.com/media-library.html">
+<meta property="og:image" content="https://apex.dakidarts.com/assets/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#99ea48">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('apex-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/docs.css?v=1.0.0">
+</head>
+<body class="docs-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="mobile-nav-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsNav" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+    <a class="brand" href="index.html" aria-label="Apex documentation home">
+      <img class="brand-logo brand-logo--light" src="assets/logo.svg" alt="Apex" width="205" height="64">
+      <img class="brand-logo brand-logo--dark" src="assets/logo.svg" alt="" aria-hidden="true" width="205" height="64">
+      <span class="brand-docs">Documentation</span>
+    </a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="features.html">Features</a>
+      <a href="overview.html">Manual</a>
+      <a href="deployment.html">Deploy</a>
+      <a class="topnav-demo" href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5h5v5M19 5l-7 7M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5"></path></svg></a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search documentation" title="Search documentation (⌘K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"></path></svg></button>
+      <a class="btn btn-primary btn-sm buy-link" href="https://dakidarts.com/shop/apex/" target="_blank" rel="noopener">Buy Apex</a>
+    </div>
+  </div>
+</header>
+<div class="docs-shell">
+<aside class="docs-side" id="docsNav" aria-label="Documentation navigation">
+  <div class="side-head"><span>Manual</span><button class="side-close" type="button" data-nav-close aria-label="Close documentation menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+  <button class="side-search" type="button" data-search-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><span>Search the manual</span><kbd>⌘K</kbd></button>
+  <nav class="side-nav"><div class="side-group"><p class="side-label">Start here</p><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a></div><div class="side-group"><p class="side-label">Product</p><a href="features.html">Features</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a><a href="media-library.html" class="is-active">Media &amp; CDN</a><a href="newsletter.html">Newsletter</a><a href="commerce.html">Commerce</a></div><div class="side-group"><p class="side-label">Operate</p><a href="operations.html">Operations</a><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div><div class="side-group"><p class="side-label">Reference</p><a href="reference.html">Reference</a></div></nav>
+  <div class="side-card">
+    <span class="side-card-kicker">Live product</span>
+    <strong>Walk the full studio.</strong>
+    <p>Open the read-only demo with the seeded portfolio, commerce, support and email surfaces.</p>
+    <a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+  </div>
+  <div class="side-meta"><span>v1.0.0</span><span>dakidarts edition</span></div>
+</aside>
+<main class="docs-main" id="main">
+<div class="docs-grid docs-grid--wide">
+<article class="docs-article" id="content">
+<div class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Product</span></div>
+<h1>Media &amp; CDN</h1>
+
+<p class="lede">Apex stores uploads on local disk by default and can move to Amazon S3 + CloudFront at runtime from Settings → Storage, without a redeploy.</p>
+<h2>Library</h2><ul><li>Grid of assets with thumbnails for images and icon tiles for documents, video, audio and other files.</li><li>Filters for search, type and folder; sorting by newest, oldest, name, size; pagination every 36 assets.</li><li>Folders with rename/delete, drag-free multi-file upload with progress and bulk delete.</li><li>Every image/document field across Content Studio, Email Studio, Banner Studio and banners uses the shared media picker.</li></ul><h2>Asset drawer</h2><ul><li>Selecting a card opens a right-side drawer with a large preview that opens a lightbox.</li><li>Telemetry: dimensions, formatted size, kind/MIME, visibility, usage count, folder, focal point, uploader, checksum and storage sync state.</li><li>Details form: title, alt text, caption, tags, folder, focal point and public visibility, saved through JSON.</li><li>Used-in-content scan across pages, banners, email templates and avatars, plus audit activity for the asset.</li><li>Actions: preview lightbox, open/download, copy CDN URL, edit and sync to S3 when storage is configured.</li></ul><h2>Storage drivers</h2><div class="table-wrap"><table><thead><tr><th>Driver</th><th>Behaviour</th></tr></thead><tbody><tr><td><b>Local disk</b></td><td>Default. Files live under MEDIA_ROOT and are served by Django/Nginx; no S3 credentials needed.</td></tr><tr><td><b>Amazon S3</b></td><td>Bucket, region, access key, endpoint (for R2/MinIO/Spaces), path prefix, ACL, overwrite policy, cache-control and optional custom domain.</td></tr><tr><td><b>CloudFront</b></td><td>Distribution ID and optional key pair for signed private URLs; invalidation supported from Settings.</td></tr></tbody></table></div><h2>Sync local media to S3</h2>
+<p>When S3 is configured, local files can be uploaded idempotently without a redeploy. Choose any of these:</p><ul><li>Per asset from the media drawer (Sync to S3).</li><li>Bulk from the media library sidebar (Sync local media to S3).</li><li>Settings → Storage &amp; CDN → Sync local media to S3.</li><li>CLI: <code>python manage.py sync_media_to_s3</code>.</li></ul><p>Each asset records <code>storage_synced_at</code> and the driver, and already-present S3 objects are skipped.</p><h2>CDN-only delivery</h2><ul><li>When driver is S3 and a CDN custom domain is configured, <code>media_asset_url()</code> returns <code>https://cdn.example.com/&lt;prefix&gt;/&lt;path&gt;</code> for every media asset.</li><li>Signed CloudFront URLs are used when a key pair is configured and querystring auth is enabled.</li><li>The media library, studio, email and banner editors all resolve assets through this single helper, so the public site never needs local media.</li></ul>
+<div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
+</article>
+</div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html"><img class="brand-logo" src="assets/logo.svg" alt="Apex" width="205" height="64"></a>
+      <p>A digital agency website and complete staff studio for Django.</p>
+    </div>
+    <nav class="footer-col" aria-label="Documentation"><span>Manual</span><a href="overview.html">Overview</a><a href="installation.html">Installation</a><a href="configuration.html">Configuration</a><a href="content-studio.html">Content Studio</a><a href="email-studio.html">Email Studio</a></nav>
+    <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/apex/" target="_blank" rel="noopener">Buy Apex</a><a href="https://apex.dakidarts.com/sitemap.xml">Sitemap</a></div>
+    <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Apex. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">demo-apex.dakidarts.com</a></span></div>
+</footer>
+</main>
+</div>
+<div class="search-modal" id="docsSearch" hidden>
+  <div class="search-scrim" data-search-close></div>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="docsSearchTitle">
+    <div class="search-head"><span id="docsSearchTitle">Search documentation</span><button class="icon-btn" type="button" data-search-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></div>
+    <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><input id="docsSearchInput" type="search" placeholder="Search setup, studio, payments, deployment…" autocomplete="off"><kbd>Esc</kbd></label>
+    <div class="search-results" id="docsSearchResults"><p class="search-hint">Type a topic, feature or error message.</p></div>
+  </div>
+</div>
+<div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden><button type="button" data-lightbox-close aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button><img alt=""></div>
+<script src="assets/docs.js?v=1.0.0" defer></script>
+</body></html>
