@@ -17,7 +17,7 @@
 <meta name="theme-color" content="#99ea48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('apex-docs-theme');if(t==='dark')document.documentElement.dataset.theme='dark';}catch(e){}</script>
-<link rel="stylesheet" href="assets/docs.css?v=1.0.0">
+<link rel="stylesheet" href="assets/docs.css?v=1.0.2">
 </head>
 <body class="docs-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
     <p>Open the read-only demo with the seeded portfolio, commerce, support and email surfaces.</p>
     <a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Open live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
   </div>
-  <div class="side-meta"><span>v1.0.0</span><span>dakidarts edition</span></div>
+  <div class="side-meta"><span>v1.0.2</span><span>dakidarts edition</span></div>
 </aside>
 <main class="docs-main" id="main">
 <div class="docs-grid docs-grid--wide">
@@ -88,7 +88,7 @@ python manage.py test
 python manage.py collectstatic --noinput
 python manage.py apex_preflight --strict
 python manage.py build_release --preflight      # clean source zip
-python scripts/build_distribution.py --edition all --version 1.0.0</code></pre><h2>Documentation site</h2>
+python scripts/build_distribution.py --edition all --version 1.0.2</code></pre><h2>Documentation site</h2>
 <p>The manual is its own static site in <code>documentations/</code> and its own Git repository. Publish it on Cloudflare Pages or any static host at <code>https://apex.dakidarts.com</code>.</p><h2>Security</h2><ul><li>Keep <code>DEBUG=0</code>; rotate secrets only during planned maintenance.</li><li>Provider webhooks fail closed without signing secrets.</li><li>Never expose raw license keys, API keys or SMTP passwords in logs or screenshots.</li><li>Restrict <code>/space/</code> by network or SSO at the proxy if the studio is internal.</li><li>Review <code>python manage.py check --deploy</code> and the preflight report.</li></ul>
 <div class="pager"><a href="overview.html"><span>Start here</span>Overview</a><a href="deployment.html"><span>Operate</span>Deployment →</a></div>
 </article>
@@ -103,7 +103,7 @@ python scripts/build_distribution.py --edition all --version 1.0.0</code></pre><
     <div class="footer-col"><span>Product</span><a href="features.html">Features</a><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">Live demo</a><a href="https://dakidarts.com/shop/apex/" target="_blank" rel="noopener">Buy Apex</a><a href="https://apex.dakidarts.com/sitemap.xml">Sitemap</a></div>
     <div class="footer-col"><span>Build</span><a href="deployment.html">Deployment</a><a href="licensing.html">Licensing</a><a href="distribution.html">Distribution</a><a href="testing.html">Testing &amp; QA</a></div>
   </div>
-  <div class="footer-bottom"><span>© 2026 Apex. Generated documentation · v1.0.0.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">demo-apex.dakidarts.com</a></span></div>
+  <div class="footer-bottom"><span>© 2026 Apex. Generated documentation · v1.0.2.</span><span>Developed by <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span><span><a href="https://demo-apex.dakidarts.com" target="_blank" rel="noopener">demo-apex.dakidarts.com</a></span></div>
 </footer>
 </main>
 </div>
@@ -116,5 +116,5 @@ python scripts/build_distribution.py --edition all --version 1.0.0</code></pre><
   </div>
 </div>
 <div class="lightbox" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" hidden><button type="button" data-lightbox-close aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg></button><img alt=""></div>
-<script src="assets/docs.js?v=1.0.0" defer></script>
+<script src="assets/docs.js?v=1.0.2" defer></script>
 </body></html>
