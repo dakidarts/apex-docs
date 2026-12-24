@@ -73,9 +73,13 @@ Open <http://127.0.0.1:8051/> for the site and `/space/` for the studio
 | --- | --- |
 | ![Banner Studio](assets/screens/banner-studio.jpg) | ![Media library drawer](assets/screens/media-library.jpg) |
 
-| Commerce | Account portal |
+| Commerce | Help centre |
 | --- | --- |
-| ![Checkout](assets/screens/commerce.jpg) | ![Account](assets/screens/account.jpg) |
+| ![Checkout](assets/screens/commerce.jpg) | ![Help centre](assets/screens/help.jpg) |
+
+| Sign in | Account portal |
+| --- | --- |
+| ![Sign in](assets/screens/sign-in.jpg) | ![Account](assets/screens/account.jpg) |
 
 ## This repository
 
